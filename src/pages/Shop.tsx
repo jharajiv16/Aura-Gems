@@ -1,132 +1,112 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Filter, ChevronDown } from 'lucide-react';
+import { Sparkles, Frown } from 'lucide-react';
 
-const CATEGORIES = ["All", "Natural", "Zodiac", "Healing", "Wealth", "Custom"];
+const CATEGORIES = ["ALL", "HEALING", "WEALTH", "LOVE", "ZODIAC", "TOWERS"];
 
 const MOCK_PRODUCTS = [
-  { id: 1, name: "Amethyst Intuition", category: "Healing", price: 2499, image: "/amethyst_bracelet.png", desc: "Healing & Clarity" },
-  { id: 2, name: "Supreme Tiger Eye", category: "Wealth", price: 1999, image: "/tigereye_bracelet.png", desc: "Wealth & Protection" },
-  { id: 3, name: "Rose Quartz Love", category: "Natural", price: 2199, image: "/amethyst_bracelet.png", desc: "Love & Harmony" }, // placeholder
-  { id: 4, name: "Leo Zodiac Onyx", category: "Zodiac", price: 2599, image: "/tigereye_bracelet.png", desc: "Strength & Power" }, // placeholder
-  { id: 5, name: "Clear Quartz Master", category: "Healing", price: 1899, image: "/amethyst_bracelet.png", desc: "Master Healer" }, // placeholder
-  { id: 6, name: "Green Jade Fortune", category: "Wealth", price: 2899, image: "/tigereye_bracelet.png", desc: "Good Luck & Prosperity" } // placeholder
+  { id: 1, name: "Magic Purple", crystal: "Amethyst", price: 35, category: "HEALING", img: "/amethyst_bracelet.png", color: "bg-neo-lime" },
+  { id: 2, name: "Money Grabber", crystal: "Tiger Eye", price: 40, category: "WEALTH", img: "/tigereye_bracelet.png", color: "bg-neo-blue" },
+  { id: 3, name: "Green Cash", crystal: "Aventurine", price: 30, category: "WEALTH", img: "https://picsum.photos/seed/c/500/500", color: "bg-neo-pink" },
+  { id: 4, name: "Clear Mind", crystal: "Clear Quartz", price: 28, category: "HEALING", img: "https://picsum.photos/seed/d/500/500", color: "bg-neo-yellow" },
+  { id: 5, name: "Lover Boy", crystal: "Rose Quartz", price: 35, category: "LOVE", img: "https://picsum.photos/seed/e/500/500", color: "bg-neo-orange" },
+  { id: 6, name: "Scorpio Sting", crystal: "Obsidian", price: 45, category: "ZODIAC", img: "https://picsum.photos/seed/f/500/500", color: "bg-white" },
+  { id: 7, name: "Love Beacon", crystal: "Rose Quartz Tower", price: 65, category: "TOWERS", img: "/rosequartz_tower.png", color: "bg-neo-pink" },
 ];
 
 const Shop = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("ALL");
 
-  const filteredProducts = activeCategory === "All" 
+  const filteredProducts = activeCategory === "ALL" 
     ? MOCK_PRODUCTS 
     : MOCK_PRODUCTS.filter(p => p.category === activeCategory);
 
   return (
-    <div className="bg-aura-black text-aura-light min-h-screen pt-24 pb-32">
+    <div className="min-h-screen bg-neo-bg text-neo-black border-x-8 border-neo-black max-w-screen-2xl mx-auto pb-32">
+      
       {/* Header */}
-      <div className="container mx-auto px-4 md:px-8 mb-12 text-center md:text-left">
-        <h1 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">
-          The <span className="text-aura-gold">Collection</span>
+      <div className="bg-neo-pink border-b-8 border-neo-black pt-24 pb-16 px-4 text-center pattern-dots-sm">
+        <h1 className="text-7xl md:text-9xl font-heading font-black text-white drop-shadow-[6px_6px_0px_rgba(0,0,0,1)] uppercase tracking-tight transform -rotate-1 inline-block mb-4">
+          THE STORE
         </h1>
-        <p className="text-gray-400 max-w-2xl text-lg">
-          Explore our complete range of certified natural gemstone bracelets, crafted to elevate your spirit and style.
+        <p className="text-2xl font-bold bg-white inline-block px-6 py-2 border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)] transform rotate-2">
+          Drop your cash, raise your vibe.
         </p>
       </div>
 
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex flex-col md:flex-row gap-8">
-          
-          {/* Sidebar Filters (Desktop) & Collapsible (Mobile) */}
-          <div className="w-full md:w-64 shrink-0">
-            <button 
-              className="md:hidden w-full flex items-center justify-between bg-aura-dark p-4 border border-aura-gold/20 text-aura-gold font-heading"
-              onClick={() => setIsFilterOpen(!isFilterOpen)}
+      <div className="container mx-auto px-4 md:px-8 mt-12">
+        {/* Filters */}
+        <div className="flex flex-wrap gap-4 mb-16 justify-center">
+          {CATEGORIES.map(category => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`font-heading font-black text-xl px-8 py-3 rounded-full border-4 border-neo-black transition-all ${
+                activeCategory === category 
+                ? 'bg-neo-yellow text-neo-black shadow-[0px_0px_0px_rgba(0,0,0,1)] translate-y-1' 
+                : 'bg-white text-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_rgba(0,0,0,1)]'
+              }`}
             >
-              <span className="flex items-center"><Filter size={18} className="mr-2" /> Filter By Category</span>
-              <ChevronDown size={18} className={`transition-transform ${isFilterOpen ? 'rotate-180' : ''}`} />
+              {category}
             </button>
-
-            <div className={`md:block mt-4 md:mt-0 ${isFilterOpen ? 'block' : 'hidden'}`}>
-              <div className="bg-aura-dark p-6 border border-aura-gold/10">
-                <h3 className="text-white font-heading text-lg mb-6 uppercase tracking-wider hidden md:block">Categories</h3>
-                <ul className="space-y-4">
-                  {CATEGORIES.map(category => (
-                    <li key={category}>
-                      <button 
-                        onClick={() => setActiveCategory(category)}
-                        className={`text-left w-full transition-colors ${
-                          activeCategory === category ? 'text-aura-gold font-semibold' : 'text-gray-400 hover:text-white'
-                        }`}
-                      >
-                        {category} {category !== "All" && "Bracelets"}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* Product Grid */}
-          <div className="flex-grow">
-            {/* Active Filter Pill */}
-            <div className="mb-6 flex items-center text-sm text-gray-500">
-              Showing: <span className="ml-2 text-aura-gold bg-aura-gold/10 px-3 py-1 rounded-full">{activeCategory}</span>
-              <span className="ml-auto text-xs uppercase tracking-widest">{filteredProducts.length} Results</span>
-            </div>
-
-            <motion.div 
-              layout
-              className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8"
-            >
-              <AnimatePresence>
-                {filteredProducts.map(product => (
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    transition={{ duration: 0.3 }}
-                    key={product.id}
-                    className="group"
-                  >
-                    <Link to={`/product/${product.id}`} className="block">
-                      <div className="aspect-[4/5] bg-aura-dark overflow-hidden mb-4 relative border border-aura-gold/5 group-hover:border-aura-gold/30 transition-colors">
-                        <img 
-                          src={product.image} 
-                          alt={product.name} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                        />
-                        <div className="absolute top-4 left-4">
-                          <span className="bg-aura-black/80 backdrop-blur text-white text-xs uppercase tracking-widest px-3 py-1">
-                            {product.category}
-                          </span>
-                        </div>
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-aura-black/90 to-transparent p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex justify-center">
-                          <span className="text-aura-gold uppercase tracking-widest text-sm font-semibold hover:text-white transition-colors">View Details</span>
-                        </div>
-                      </div>
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <h3 className="text-lg font-heading text-white mb-1 group-hover:text-aura-gold transition-colors">{product.name}</h3>
-                          <p className="text-xs text-gray-500">{product.desc}</p>
-                        </div>
-                        <span className="text-white border-b border-aura-gold/30 pb-1">₹{product.price}</span>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-
-            {filteredProducts.length === 0 && (
-              <div className="py-20 text-center text-gray-500">
-                <p>No products found in this category.</p>
-              </div>
-            )}
-          </div>
+          ))}
         </div>
+
+        {/* Product Grid */}
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <AnimatePresence>
+            {filteredProducts.map((product) => (
+              <motion.div
+                layout
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.3 }}
+                key={product.id}
+              >
+                <Link to={`/product/${product.id}`} className="block block group">
+                  <div className={`neo-box ${product.color} p-3 border-4 transition-transform group-hover:-translate-y-2`}>
+                    
+                    {/* Image Area */}
+                    <div className="bg-white rounded-xl border-4 border-neo-black overflow-hidden mb-4 relative">
+                      <img 
+                        src={product.img} 
+                        alt={product.name} 
+                        className="w-full aspect-square object-cover" 
+                      />
+                      <div className="absolute top-2 right-2 bg-neo-yellow border-2 border-neo-black rounded-full p-2 translate-x-10 group-hover:translate-x-0 transition-transform shadow-neo font-bold">
+                        <Sparkles size={16} />
+                      </div>
+                    </div>
+                    
+                    {/* Info Area */}
+                    <div className="bg-white p-4 rounded-xl border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)] relative overflow-hidden text-center">
+                      <div className="absolute top-0 right-0 bg-neo-black text-white font-black px-3 py-1 text-lg rounded-bl-xl z-10">
+                        ${product.price}
+                      </div>
+                      <h3 className="text-2xl font-heading font-black uppercase mt-4 mb-1">{product.name}</h3>
+                      <p className="font-bold text-gray-700">{product.crystal}</p>
+                      
+                      <button className="w-full mt-4 border-2 border-neo-black bg-neo-lime text-neo-black font-black py-2 rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none transition-all uppercase">
+                        Grab It
+                      </button>
+                    </div>
+
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {filteredProducts.length === 0 && (
+          <div className="text-center py-24 neo-box bg-white border-4 border-neo-black mt-8">
+            <Frown size={64} className="mx-auto text-neo-pink mb-4" />
+            <h2 className="text-4xl font-heading font-black mb-2">SOLD OUT LMAO</h2>
+            <p className="text-xl font-bold">Try another category, we empty over here.</p>
+          </div>
+        )}
       </div>
     </div>
   );

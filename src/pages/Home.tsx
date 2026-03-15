@@ -1,199 +1,185 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Gem, Sparkles, Truck } from 'lucide-react';
+import { Zap, Heart, Sparkles, Smile } from 'lucide-react';
 
 const Home = () => {
   return (
-    <div className="bg-aura-black text-aura-light min-h-screen">
+    <div className="bg-neo-bg text-neo-black min-h-screen font-sans border-x-8 border-neo-black max-w-screen-2xl mx-auto">
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-aura-black/90 via-aura-black/60 to-transparent z-10" />
-          <img 
-            src="/hero_banner.png" 
-            alt="Luxury Gemstone Bracelets" 
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
-        
-        <div className="container mx-auto px-4 md:px-8 relative z-20">
+      <section className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden border-b-8 border-neo-black bg-neo-lime pt-32 pb-20">
+        <div className="container mx-auto px-4 md:px-8 relative z-20 flex flex-col md:flex-row items-center gap-12">
+          
+          {/* Text Content */}
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl"
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, type: "spring", bounce: 0.5 }}
+            className="flex-1 text-center md:text-left"
           >
-            <h1 className="text-5xl md:text-7xl font-heading font-bold text-white leading-tight mb-6">
-              Empower Your <span className="text-aura-gold italic">Aura</span>
+            <div className="inline-block bg-neo-yellow border-4 border-neo-black px-6 py-2 rounded-full mb-8 shadow-neo -rotate-2 transform">
+              <span className="font-bold text-lg tracking-widest uppercase flex items-center">
+                <Sparkles className="mr-2" size={20} /> New Drop Live
+              </span>
+            </div>
+            
+            <h1 className="text-6xl md:text-8xl font-heading font-black leading-[1.1] mb-6 drop-shadow-[4px_4px_0px_rgba(0,0,0,1)] text-white">
+              VIBE <br/><span className="text-neo-pink">HIGHER.</span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-lg leading-relaxed">
-              Discover certified, ethically sourced gemstone bracelets designed to elevate your style and align your energy.
+            <p className="text-xl md:text-2xl font-bold bg-white text-neo-black inline-block px-4 py-2 border-4 border-neo-black shadow-neo mb-10 transform rotate-1">
+              Main character energy, delivered.
             </p>
-            <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
-              <Link to="/shop" className="btn-primary text-center">
-                Shop Collection
+            
+            <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+              <Link to="/shop" className="neo-btn text-xl text-center bg-neo-pink text-white hover:bg-neo-blue">
+                SHOP THE LORE
               </Link>
-              <Link to="/about" className="btn-secondary text-center">
-                Our Story
+              <Link to="/about" className="neo-btn-secondary text-xl text-center">
+                Spill The Tea
               </Link>
             </div>
           </motion.div>
+
+          {/* Hero Image */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8, rotate: 10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 0.7, type: "spring", bounce: 0.6 }}
+            className="flex-1 relative w-full max-w-lg"
+          >
+            <div className="neo-box bg-neo-blue p-2 transform rotate-2 hover:rotate-0 transition-transform duration-300">
+              <img 
+                src="/hero_banner.png" 
+                alt="Colorful Gemstone Bracelets" 
+                className="w-full h-auto rounded-xl border-4 border-neo-black"
+                // Fallback style if graphic not present
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/gem/600/600';
+                }}
+              />
+              <div className="absolute -bottom-6 -right-6 bg-neo-yellow border-4 border-neo-black rounded-full p-4 shadow-neo animate-bounce">
+                <Smile size={48} />
+              </div>
+            </div>
+          </motion.div>
         </div>
-        
-        {/* Scroll Indicator */}
-        <motion.div 
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
-        >
-          <span className="text-xs uppercase tracking-[0.2em] text-aura-gold mb-2">Scroll</span>
-          <div className="w-[1px] h-12 bg-gradient-to-b from-aura-gold to-transparent" />
-        </motion.div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-24 bg-[#0d0d0d]">
+      {/* Vibe Check Section */}
+      <section className="py-24 border-b-8 border-neo-black bg-neo-pink pattern-dots">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl md:text-7xl font-heading font-black text-white drop-shadow-[4px_4px_0px_rgba(0,0,0,1)] inline-block transform -rotate-2">
+              THE VIBE CHECK
+            </h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: <Gem size={32} />, title: "100% Natural", desc: "Certified, untreated genuine gemstones from ethical sources." },
-              { icon: <Sparkles size={32} />, title: "Spiritually Cleansed", desc: "Every piece is cleansed with sage and sound bowls before shipping." },
-              { icon: <ShieldCheck size={32} />, title: "Premium Quality", desc: "Crafted with high-grade elastics and 18k gold vermeil accents." },
-              { icon: <Truck size={32} />, title: "Global Shipping", desc: "Insured, trackable delivery directly to your doorstep worldwide." }
+              { icon: <Zap size={48} />, title: "No Cap", desc: "100% actual rocks. Earth made it, we string it.", color: "bg-neo-yellow" },
+              { icon: <Sparkles size={48} />, title: "Cleansed", desc: "Sage’d and sound-bowled so no bad juju sneaks in.", color: "bg-neo-blue" },
+              { icon: <Heart size={48} />, title: "Sturdy", desc: "Built tough. Wear it to the rave, it won't snap.", color: "bg-neo-lime" },
+              { icon: <Smile size={48} />, title: "Free Ship", desc: "Free shipping because paying for delivery is cringe.", color: "bg-white" }
             ].map((benefit, idx) => (
               <motion.div 
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className="flex flex-col items-center text-center p-6 border border-aura-gold/10 hover:border-aura-gold/30 transition-colors bg-aura-black"
+                whileHover={{ y: -10, rotate: 2 }}
+                className={`neo-box ${benefit.color} p-8 text-center border-4`}
               >
-                <div className="text-aura-gold mb-6">{benefit.icon}</div>
-                <h3 className="text-xl font-heading text-white mb-3">{benefit.title}</h3>
-                <p className="text-gray-400 text-sm">{benefit.desc}</p>
+                <div className="inline-block bg-white p-4 rounded-full border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)] mb-6">
+                  {benefit.icon}
+                </div>
+                <h3 className="text-2xl font-heading font-black mb-4 uppercase">{benefit.title}</h3>
+                <p className="font-bold text-lg">{benefit.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="py-32 relative">
+      {/* Trending Drops */}
+      <section className="py-24 bg-neo-bg">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="flex justify-between items-end mb-16">
-            <div className="max-w-xl">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-4">
-                Curated For <span className="text-aura-gold">You</span>
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 border-b-8 border-neo-black pb-8">
+            <div>
+              <h2 className="text-6xl font-heading font-black text-neo-black">
+                TRENDING <span className="text-neo-orange">DROPS</span>
               </h2>
-              <p className="text-gray-400">Our most sought-after pieces, handpicked for their exceptional energy and striking aesthetics.</p>
             </div>
-            <Link to="/shop" className="hidden md:block text-aura-gold uppercase tracking-widest text-sm hover:text-white transition-colors pb-2 border-b border-aura-gold/30 hover:border-white">
-              View All Products
+            <Link to="/shop" className="neo-btn-secondary mt-6 md:mt-0 text-xl inline-block bg-neo-yellow">
+              SEE ALL ✦
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             {/* Product 1 */}
-            <motion.div 
-              whileHover={{ y: -10 }}
-              className="group cursor-pointer"
-            >
-              <div className="aspect-[4/5] bg-aura-dark overflow-hidden mb-6 relative">
-                <img src="/amethyst_bracelet.png" alt="Amethyst Intuition Bracelet" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="bg-aura-black text-white px-8 py-3 uppercase tracking-wider text-sm">Quick View</span>
+            <motion.div whileHover={{ y: -10 }} className="neo-box bg-neo-lime p-4 border-4">
+              <div className="bg-white rounded-xl border-4 border-neo-black overflow-hidden mb-6 relative group">
+                <img 
+                  src="/amethyst_bracelet.png" 
+                  alt="Lucky Purple" 
+                  className="w-full aspect-square object-cover"
+                  onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/a/500/500'; }}
+                />
+                <div className="absolute inset-0 bg-neo-pink/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="neo-btn bg-white">QUICK LOOK</span>
                 </div>
               </div>
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start bg-white p-4 rounded-xl border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)]">
                 <div>
-                  <h3 className="text-xl font-heading text-white mb-1 group-hover:text-aura-gold transition-colors">Amethyst Intuition</h3>
-                  <p className="text-sm text-gray-500">Healing & Clarity</p>
+                  <h3 className="text-2xl font-heading font-black uppercase">Magic Purple</h3>
+                  <p className="font-bold text-neo-pink">Amethyst (Calm)</p>
                 </div>
-                <span className="text-lg text-white">₹2,499</span>
+                <span className="text-2xl font-black bg-neo-yellow px-3 border-2 border-neo-black rounded-lg transform rotate-3">$35</span>
               </div>
             </motion.div>
 
             {/* Product 2 */}
-            <motion.div 
-              whileHover={{ y: -10 }}
-              className="group cursor-pointer"
-            >
-              <div className="aspect-[4/5] bg-aura-dark overflow-hidden mb-6 relative">
-                <img src="/tigereye_bracelet.png" alt="Tiger Eye Wealth Bracelet" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="bg-aura-black text-white px-8 py-3 uppercase tracking-wider text-sm">Quick View</span>
+            <motion.div whileHover={{ y: -10 }} className="neo-box bg-neo-blue p-4 border-4">
+              <div className="bg-white rounded-xl border-4 border-neo-black overflow-hidden mb-6 relative group">
+                <img 
+                  src="/tigereye_bracelet.png" 
+                  alt="Tiger Eye" 
+                  className="w-full aspect-square object-cover"
+                  onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/b/500/500'; }}
+                />
+                <div className="absolute inset-0 bg-neo-yellow/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="neo-btn bg-white">QUICK LOOK</span>
                 </div>
               </div>
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start bg-white p-4 rounded-xl border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)]">
                 <div>
-                  <h3 className="text-xl font-heading text-white mb-1 group-hover:text-aura-gold transition-colors">Supreme Tiger Eye</h3>
-                  <p className="text-sm text-gray-500">Wealth & Protection</p>
+                  <h3 className="text-2xl font-heading font-black uppercase">Money Grabbber</h3>
+                  <p className="font-bold text-neo-blue">Tiger Eye (Wealth)</p>
                 </div>
-                <span className="text-lg text-white">₹1,999</span>
+                <span className="text-2xl font-black bg-neo-lime px-3 border-2 border-neo-black rounded-lg transform -rotate-3">$40</span>
               </div>
             </motion.div>
 
-            {/* Product 3 (Placeholder) */}
-            <motion.div 
-              whileHover={{ y: -10 }}
-              className="group cursor-pointer"
-            >
-              <div className="aspect-[4/5] bg-aura-dark overflow-hidden mb-6 relative">
-                <div className="w-full h-full bg-gradient-to-br from-aura-purple/20 to-aura-black flex items-center justify-center text-aura-gold border border-aura-gold/20">
-                  <span className="uppercase tracking-widest text-sm">Rose Quartz (Coming Soon)</span>
-                </div>
+            {/* Product 3 */}
+            <motion.div whileHover={{ y: -10 }} className="neo-box bg-neo-orange p-4 border-4">
+              <div className="bg-white rounded-xl border-4 border-neo-black overflow-hidden mb-6 relative group flex items-center justify-center aspect-square bg-gradient-to-br from-neo-pink to-neo-yellow">
+                <h3 className="text-4xl font-black text-white drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] transform -rotate-12">SOON.</h3>
               </div>
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start bg-white p-4 rounded-xl border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)]">
                 <div>
-                  <h3 className="text-xl font-heading text-white mb-1 group-hover:text-aura-gold transition-colors">Rose Quartz Love</h3>
-                  <p className="text-sm text-gray-500">Love & Harmony</p>
+                  <h3 className="text-2xl font-heading font-black uppercase">Lover Boy</h3>
+                  <p className="font-bold text-neo-orange">Rose Quartz</p>
                 </div>
-                <span className="text-lg text-white">₹2,199</span>
+                <span className="text-2xl font-black bg-white px-3 border-2 border-neo-black rounded-lg transform rotate-6">???</span>
               </div>
             </motion.div>
           </div>
-          
-          <div className="mt-12 text-center md:hidden">
-            <Link to="/shop" className="btn-secondary inline-block">
-              View All Products
-            </Link>
-          </div>
         </div>
       </section>
-
-      {/* Testimonials */}
-      <section className="py-32 bg-aura-dark relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-aura-purple/5 blur-[150px] rounded-full point-events-none" />
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-heading font-bold text-white mb-4">Spiritual <span className="text-aura-gold">Transformations</span></h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">Hear from our community about their experiences with Aura Gems.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { text: "The Tiger Eye bracelet absolutely changed my approach to business. I feel so much more grounded and confident in meetings.", author: "Priya S.", location: "Mumbai" },
-              { text: "Stunning quality. You can literally feel the cool, heavy energy of the amethyst when you put it on. Will be buying more.", author: "Rahul M.", location: "Delhi" },
-              { text: "I bought the Rose Quartz bundle for my wedding day. The packaging was incredibly luxurious and the stones are perfect.", author: "Ananya K.", location: "Bangalore" }
-            ].map((review, idx) => (
-              <div key={idx} className="bg-aura-black p-10 border border-aura-gold/10 relative">
-                <div className="text-aura-gold text-4xl font-serif absolute top-6 left-6 opacity-20">"</div>
-                <p className="text-gray-300 italic mb-8 relative z-10">"{review.text}"</p>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-aura-dark border border-aura-gold/30 flex items-center justify-center text-aura-gold font-heading mr-4">
-                    {review.author.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className="text-white text-sm font-semibold tracking-wider">{review.author}</h4>
-                    <span className="text-gray-500 text-xs">{review.location}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+      
+      {/* Big Marquee Divider */}
+      <div className="bg-neo-black text-neo-lime py-6 border-y-8 border-neo-black overflow-hidden">
+        <div className="animate-marquee whitespace-nowrap font-heading font-black text-5xl">
+          {[...Array(6)].map((_, i) => (
+             <span key={i} className="mx-6">PROTECT YOUR PEACE ✦ BUY THE ROCKS ✦</span>
+          ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 };

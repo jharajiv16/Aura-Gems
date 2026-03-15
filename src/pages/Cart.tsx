@@ -1,126 +1,93 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Minus, Plus, X, Lock } from 'lucide-react';
-
-const MOCK_CART = [
-  { id: 1, name: "Amethyst Intuition", size: "6.5\" (Medium)", price: 2499, quantity: 1, image: "/amethyst_bracelet.png" },
-  { id: 2, name: "Supreme Tiger Eye", size: "7.0\" (Large)", price: 1999, quantity: 2, image: "/tigereye_bracelet.png" }
-];
+import { Minus, Plus, Trash2, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Cart = () => {
-  const [items, setItems] = useState(MOCK_CART);
-
-  const updateQuantity = (id: number, delta: number) => {
-    setItems(items.map(item => {
-      if (item.id === id) {
-        const newD = item.quantity + delta;
-        return { ...item, quantity: Math.max(1, newD) };
-      }
-      return item;
-    }));
-  };
-
-  const removeItem = (id: number) => {
-    setItems(items.filter(item => item.id !== id));
-  };
-
-  const subtotal = items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-  const shipping = subtotal > 0 ? 0 : 0; // Free shipping
-  const total = subtotal + shipping;
+  // Mock Data
+  const cartItems = [
+    { id: 1, name: "Magic Purple", crystal: "Amethyst", price: 35, quantity: 2, size: "Medium", img: "/amethyst_bracelet.png" },
+    { id: 2, name: "Money Grabber", crystal: "Tiger Eye", price: 40, quantity: 1, size: "Small", img: "/tigereye_bracelet.png" }
+  ];
 
   return (
-    <div className="bg-aura-black text-aura-light min-h-screen pt-24 pb-32">
+    <div className="min-h-screen bg-neo-bg pt-28 pb-32 border-x-8 border-neo-black max-w-screen-2xl mx-auto">
       <div className="container mx-auto px-4 md:px-8">
-        <h1 className="text-4xl font-heading font-bold text-white mb-10 text-center md:text-left">Your <span className="text-aura-gold">Cart</span></h1>
         
-        {items.length === 0 ? (
-          <div className="text-center py-20 bg-aura-dark border border-aura-gold/10">
-            <h2 className="text-2xl text-white font-heading mb-4">Your cart is empty.</h2>
-            <p className="text-gray-400 mb-8">Discover our collection of spiritual and healing gemstones.</p>
-            <Link to="/shop" className="btn-primary inline-block">Explore Shop</Link>
+        <h1 className="text-6xl md:text-8xl font-heading font-black mb-12 uppercase drop-shadow-[4px_4px_0px_rgba(0,0,0,1)] text-white inline-block bg-neo-pink border-4 border-neo-black px-6 py-2 transform -rotate-1">
+          YOUR BAG
+        </h1>
+
+        <div className="flex flex-col lg:flex-row gap-8">
+          
+          {/* Items List */}
+          <div className="lg:w-2/3 space-y-6">
+            {cartItems.map((item) => (
+              <motion.div 
+                key={item.id} 
+                className="bg-white border-4 border-neo-black shadow-[6px_6px_0px_rgba(0,0,0,1)] rounded-2xl p-4 md:p-6 flex flex-col md:flex-row items-center relative overflow-hidden group"
+              >
+                <img 
+                  src={item.img} 
+                  alt={item.name} 
+                  className="w-32 h-32 object-cover bg-neo-lime border-4 border-neo-black rounded-xl mb-4 md:mb-0 md:mr-6"
+                  onError={(e) => { (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/cart/400/400'; }}
+                />
+                
+                <div className="flex-grow text-center md:text-left">
+                  <h3 className="text-3xl font-heading font-black uppercase tracking-tight">{item.name}</h3>
+                  <p className="text-gray-500 font-bold mb-4">{item.size} • {item.crystal}</p>
+                  
+                  <div className="flex items-center justify-center md:justify-start space-x-4">
+                     <div className="flex items-center border-4 border-neo-black rounded-xl overflow-hidden bg-neo-bg font-bold">
+                        <button className="px-3 py-1 hover:bg-neo-yellow border-r-4 border-neo-black transition-colors"><Minus size={20} strokeWidth={3}/></button>
+                        <span className="w-10 text-center">{item.quantity}</span>
+                        <button className="px-3 py-1 hover:bg-neo-lime border-l-4 border-neo-black transition-colors"><Plus size={20} strokeWidth={3} /></button>
+                     </div>
+                     <button className="text-neo-orange hover:text-white hover:bg-neo-orange border-2 border-transparent hover:border-neo-black p-2 rounded-xl transition-all">
+                       <Trash2 size={24} />
+                     </button>
+                  </div>
+                </div>
+                
+                <div className="mt-4 md:mt-0 md:text-right">
+                  <span className="text-4xl font-black bg-neo-yellow px-3 py-1 border-4 border-neo-black rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] inline-block transform rotate-3">
+                    ${item.price * item.quantity}
+                  </span>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        ) : (
-          <div className="flex flex-col lg:flex-row gap-12">
-            {/* Cart Items */}
-            <div className="lg:w-2/3">
-              <div className="hidden md:grid grid-cols-12 gap-4 pb-4 border-b border-aura-gold/20 text-xs font-semibold uppercase tracking-widest text-gray-500">
-                <div className="col-span-6">Product</div>
-                <div className="col-span-3 text-center">Quantity</div>
-                <div className="col-span-3 text-right">Total</div>
+
+          {/* Checkout Summary */}
+          <div className="lg:w-1/3">
+            <div className="bg-neo-blue border-4 border-neo-black shadow-[8px_8px_0px_rgba(0,0,0,1)] rounded-3xl p-8 sticky top-32 text-white">
+              <h2 className="text-4xl font-heading font-black mb-8 border-b-4 border-neo-black pb-4 uppercase">The Damage</h2>
+              
+              <div className="space-y-4 font-bold text-xl mb-8">
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span>$110.00</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Shipping</span>
+                  <span className="text-neo-yellow">FREE</span>
+                </div>
               </div>
               
-              <div className="divide-y divide-aura-gold/10">
-                {items.map(item => (
-                  <div key={item.id} className="py-8 flex flex-col md:grid md:grid-cols-12 gap-4 items-center">
-                    <div className="col-span-6 flex items-center w-full">
-                      <div className="w-20 h-24 bg-aura-dark shrink-0 mr-6 border border-aura-gold/10">
-                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                      </div>
-                      <div>
-                        <Link to={`/product/${item.id}`} className="text-lg font-heading text-white hover:text-aura-gold transition-colors block mb-1">
-                          {item.name}
-                        </Link>
-                        <p className="text-sm text-gray-500 mb-2">Size: {item.size}</p>
-                        <button onClick={() => removeItem(item.id)} className="text-xs text-aura-gold hover:underline flex items-center">
-                          <X size={14} className="mr-1" /> Remove
-                        </button>
-                      </div>
-                    </div>
-                    
-                    <div className="col-span-3 flex justify-center w-full md:w-auto mt-4 md:mt-0">
-                      <div className="flex border border-aura-gold/20 h-10 w-28">
-                        <button onClick={() => updateQuantity(item.id, -1)} className="w-8 flex items-center justify-center text-aura-gold hover:bg-aura-gold/10">
-                          <Minus size={14} />
-                        </button>
-                        <div className="flex-grow flex items-center justify-center text-white text-sm">
-                          {item.quantity}
-                        </div>
-                        <button onClick={() => updateQuantity(item.id, 1)} className="w-8 flex items-center justify-center text-aura-gold hover:bg-aura-gold/10">
-                          <Plus size={14} />
-                        </button>
-                      </div>
-                    </div>
-                    
-                    <div className="col-span-3 text-right w-full md:w-auto mt-4 md:mt-0 text-white font-semibold">
-                      ₹{item.price * item.quantity}
-                    </div>
-                  </div>
-                ))}
+              <div className="border-t-4 border-neo-black pt-6 mb-8 flex justify-between items-end">
+                <span className="text-2xl font-black uppercase">Total</span>
+                <span className="text-5xl font-black bg-white text-neo-black px-4 py-2 border-4 border-neo-black shadow-[4px_4px_0px_rgba(0,0,0,1)] transform -rotate-2">
+                  $110
+                </span>
               </div>
-            </div>
-
-            {/* Order Summary */}
-            <div className="lg:w-1/3">
-              <div className="bg-aura-dark p-8 border border-aura-gold/10 sticky top-32">
-                <h3 className="text-xl font-heading text-white mb-6 uppercase tracking-wider">Order Summary</h3>
-                
-                <div className="space-y-4 mb-6 text-sm">
-                  <div className="flex justify-between text-gray-400">
-                    <span>Subtotal</span>
-                    <span className="text-white">₹{subtotal}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
-                    <span>Shipping</span>
-                    <span className="text-aura-gold">Free</span>
-                  </div>
-                  <div className="border-t border-aura-gold/10 pt-4 flex justify-between font-semibold text-lg">
-                    <span className="text-white">Total</span>
-                    <span className="text-white">₹{total}</span>
-                  </div>
-                </div>
-
-                <Link to="/checkout" className="btn-primary w-full flex justify-center items-center mb-4">
-                  Proceed to Checkout
-                </Link>
-
-                <div className="flex items-center justify-center text-xs text-gray-500 mt-6">
-                  <Lock size={14} className="mr-2 text-aura-gold" />
-                  Secure Encrypted Checkout
-                </div>
-              </div>
+              
+              <Link to="/checkout" className="neo-btn w-full flex items-center justify-center text-xl bg-neo-pink text-white hover:bg-white hover:text-neo-pink">
+                CHECKOUT <ArrowRight className="ml-2" strokeWidth={3} />
+              </Link>
             </div>
           </div>
-        )}
+
+        </div>
       </div>
     </div>
   );
