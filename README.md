@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# ✨ Aura Gems
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to the **Aura Gems** E-Commerce Storefront repository. 
 
-Currently, two official plugins are available:
+Aura Gems is a premium, modern e-commerce web application specifically designed for a high-end natural gemstone bracelet brand. This project brings together luxury aesthetics with a fast, modern tech stack to provide an intuitive shopping experience for users interested in spiritual wellness and astrology.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Aura Gems Hero Banner](./public/hero_banner.png)
 
-## React Compiler
+## 🌟 Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **Premium Design Aesthetic:** Visually striking UI tailored for a luxury brand, utilizing a custom color palette of Aura Black, Gold, Deep Purple, and Dark Green.
+*   **Fully Responsive:** Seamlessly optimized for desktop, tablet, and mobile devices using Tailwind CSS.
+*   **Interactive UI/UX:** Smooth, elegant micro-animations powered by Framer Motion to enhance the premium feel.
+*   **Complete E-Commerce Flow:** 
+    *   **Shop Catalog:** Category filtering for Natural, Zodiac, Healing, Wealth, and Custom bracelets.
+    *   **Dynamic Product Details:** Interactive image galleries, sizing options, and spiritual benefit lists.
+    *   **Cart Management:** Built-in state management for cart modifications.
+    *   **Simulated Checkout:** Comprehensive, multi-step secure checkout form handling shipping details and various mock payment options (UPI, Netbanking, Cards).
+*   **Informational Branding Pages:** Beautifully crafted *About*, *Blog*, and *Contact* pages to tell the brand story.
 
-## Expanding the ESLint configuration
+## 🛠️ Technology Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+This project was bootstrapped using the modern Vite build tool. 
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+*   **Framework:** [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+*   **Build Tool:** [Vite](https://vitejs.dev/)
+*   **Styling:** [Tailwind CSS v3](https://tailwindcss.com/)
+*   **Routing:** [React Router v6](https://reactrouter.com/)
+*   **Animations:** [Framer Motion](https://www.framer.com/motion/)
+*   **Icons:** [Lucide React](https://lucide.dev/)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Follow these steps to run the Aura Gems storefront locally on your machine.
+
+### Prerequisites
+
+You need [Node.js](https://nodejs.org/en) (v18 or higher is recommended) installed on your system. 
+
+### Installation
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/jharajiv16/Aura-Gems.git
+    cd Aura-Gems
+    ```
+
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Start the development server:**
+    ```bash
+    npm run dev
+    ```
+
+4.  **View the app:**
+    Open your browser and navigate to `http://localhost:5173/`
+
+### Build for Production
+
+To create an optimized production build, run:
+```bash
+npm run build
 ```
+This will compile the TypeScript code and generate a minified bundle in the `dist/` directory.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎨 Design System
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The platform is built around specific CSS variables located in `src/index.css` and configured in `tailwind.config.js`:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+*   **Typography:** *Playfair Display* (Headings), *Inter* (Body Text)
+*   **Colors:**
+    *   `aura-black`: `#0A0A0A` (App Background)
+    *   `aura-gold`: `#D4AF37` (Primary Accents & Buttons)
+    *   `aura-purple`: `#4B0082` (Subtle Highlights)
+    *   `aura-dark`: `#121212` (Card Backgrounds)
+    *   `aura-light`: `#F5F5F5` (Base Text)
+
+---
+*Empower Your Aura. ✦*
